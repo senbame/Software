@@ -20,18 +20,23 @@
     <section class="hero game-hero" aria-labelledby="home-title">
       <article class="player-card" data-reveal>
         <div class="player-card-inner">
-          <svg class="player-avatar" viewBox="0 0 112 112" role="img" aria-label="DN monogram">
-            <title>DN monogram</title>
-            <path d="M56 2 92 14 110 50 98 90 62 110 22 98 2 62 14 22Z" fill="none" stroke="currentColor" stroke-width="2"/>
-            <text x="56" y="67" text-anchor="middle" font-size="38" font-weight="900" fill="currentColor">DN</text>
-          </svg>
+          <div class="cube-wrap" role="img" data-i18n-aria="home.cube.aria" aria-label="3D cube showing the technology areas">
+            <div class="cube">
+              <div class="cube-face cube-front">Python</div>
+              <div class="cube-face cube-back">SQL</div>
+              <div class="cube-face cube-right">ML</div>
+              <div class="cube-face cube-left">Git</div>
+              <div class="cube-face cube-top">Web</div>
+              <div class="cube-face cube-bottom">DN</div>
+            </div>
+          </div>
           <p class="eyebrow" data-i18n="home.eyebrow">Player profile</p>
         </div>
       </article>
       <div class="hero-copy" data-reveal>
         <p class="eyebrow">Dastan Nursultan</p>
-        <h1 id="home-title" data-i18n="home.name">Dastan Nursultan</h1>
-        <p data-i18n="home.role">Information Systems student · KBTU</p>
+        <h1 id="home-title" data-i18n="home.name" data-glitch>Dastan Nursultan</h1>
+        <p id="role-typewriter" data-i18n="home.role">Information Systems student · KBTU</p>
         <p data-i18n="home.goal">Aspiring Data Science professional</p>
         <div class="hero-actions">
           <a class="button" href="projects.html" data-i18n="home.projects">View projects</a>
@@ -40,10 +45,10 @@
       </div>
     </section>
     <section class="hud" aria-label="Profile statistics">
-      <article class="hud-tile" data-reveal><strong data-i18n="hud.year.value">Year 3</strong><span data-i18n="hud.year.label">Study year</span></article>
+      <article class="hud-tile" data-reveal data-counter="3"><strong data-i18n="hud.year.value">Year 3</strong><span data-i18n="hud.year.label">Study year</span></article>
       <article class="hud-tile" data-reveal><strong data-i18n="hud.major.value">Information Systems</strong><span data-i18n="hud.major.label">KBTU</span></article>
       <article class="hud-tile" data-reveal><strong data-i18n="hud.rank.value">Ascendant 1</strong><span data-i18n="hud.rank.label">Valorant rank</span></article>
-      <article class="hud-tile" data-reveal><strong data-i18n="hud.languages.value">3</strong><span data-i18n="hud.languages.label">Languages</span></article>
+      <article class="hud-tile" data-reveal data-counter="3"><strong data-i18n="hud.languages.value">3</strong><span data-i18n="hud.languages.label">Languages</span></article>
     </section>
     <div class="marquee" aria-label="Python SQL Machine Learning Django Angular">
       <div class="marquee-track"><span>Python</span><span>SQL</span><span>Machine Learning</span><span>Django</span><span>Angular</span><span aria-hidden="true">Python</span><span aria-hidden="true">SQL</span><span aria-hidden="true">Machine Learning</span><span aria-hidden="true">Django</span><span aria-hidden="true">Angular</span></div>
@@ -51,12 +56,12 @@
     <section class="section" aria-labelledby="loadout-title">
       <h2 class="section-title" id="loadout-title"><span class="menu-index" aria-hidden="true">01 // </span><span data-i18n="home.loadout">Loadout</span></h2>
       <div class="grid three">
-        <article class="card loadout-card" data-reveal><h3 data-i18n="home.skill1">Python</h3></article>
-        <article class="card loadout-card" data-reveal><h3 data-i18n="home.skill2">SQL</h3></article>
-        <article class="card loadout-card" data-reveal><h3 data-i18n="home.skill3">Machine Learning</h3></article>
-        <article class="card loadout-card" data-reveal><h3 data-i18n="home.skill4">Data Analysis</h3></article>
-        <article class="card loadout-card" data-reveal><h3 data-i18n="home.skill5">Web</h3></article>
-        <article class="card loadout-card" data-reveal><h3 data-i18n="home.skill6">Git/GitHub</h3></article>
+        <article class="card loadout-card" data-reveal><svg class="skill-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5c-9 0-14 4-14 10v6h14v4H8v8c0 6 5 10 16 10v-6H16v-8h16V15c0-6-5-10-8-10Z"/><circle cx="16" cy="13" r="2"/></svg><h3 data-i18n="home.skill1">Python</h3></article>
+        <article class="card loadout-card" data-reveal><svg class="skill-icon" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="12" rx="16" ry="6"/><path d="M8 12v24c0 4 7 7 16 7s16-3 16-7V12M8 24c0 4 7 7 16 7s16-3 16-7"/></svg><h3 data-i18n="home.skill2">SQL</h3></article>
+        <article class="card loadout-card" data-reveal><svg class="skill-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="5"/><circle cx="10" cy="12" r="4"/><circle cx="38" cy="12" r="4"/><circle cx="12" cy="38" r="4"/><circle cx="36" cy="36" r="4"/><path d="M14 15l7 6M34 15l-7 6M15 35l6-7M33 33l-6-5"/></svg><h3 data-i18n="home.skill3">Machine Learning</h3></article>
+        <article class="card loadout-card" data-reveal><svg class="skill-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 40V8M7 40h34M12 34l8-9 7 4 11-15"/><circle cx="38" cy="14" r="3"/></svg><h3 data-i18n="home.skill4">Data Analysis</h3></article>
+        <article class="card loadout-card" data-reveal><svg class="skill-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8h28v32H10zM10 18h28M16 8v10M32 8v10"/><path d="M18 28l-4 4 4 4M30 28l4 4-4 4"/></svg><h3 data-i18n="home.skill5">Web</h3></article>
+        <article class="card loadout-card" data-reveal><svg class="skill-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="none"/><circle cx="24" cy="24" r="5"/><path d="M24 19V8M24 29v11M19 24H8M29 24h11"/></svg><h3 data-i18n="home.skill6">Git/GitHub</h3></article>
       </div>
     </section>
   </main>

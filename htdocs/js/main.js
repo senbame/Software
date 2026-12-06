@@ -29,7 +29,6 @@ document.documentElement.classList.add('js');
         }
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
-
     revealItems.forEach(item => observer.observe(item));
   } else {
     revealItems.forEach(item => item.classList.add('is-visible'));
@@ -39,14 +38,122 @@ document.documentElement.classList.add('js');
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   if (canHover && !reduceMotion) {
-    document.querySelectorAll('.card, .player-card').forEach(card => {
+    document.querySelectorAll('.card, .player-card, .hud-tile, .timeline-item').forEach(card => {
       card.addEventListener('pointermove', event => {
         const rect = card.getBoundingClientRect();
         const x = (event.clientX - rect.left) / rect.width - 0.5;
         const y = (event.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(900px) rotateX(${(-y * 3).toFixed(2)}deg) rotateY(${(x * 3).toFixed(2)}deg) translateY(-4px)`;
+        card.style.setProperty('--ry', `${(x * 8).toFixed(2)}deg`);
+        card.style.setProperty('--rx', `${(-y * 8).toFixed(2)}deg`);
+        card.style.setProperty('--mx', `${((event.clientX - rect.left) / rect.width * 100).toFixed(1)}%`);
+        card.style.setProperty('--my', `${((event.clientY - rect.top) / rect.height * 100).toFixed(1)}%`);
       });
-      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--ry', '0deg');
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--mx', '50%');
+        card.style.setProperty('--my', '50%');
+      });
     });
   }
+
+  const progress = document.createElement('div');
+  progress.className = 'scroll-progress';
+  progress.setAttribute('aria-hidden', 'true');
+  document.body.prepend(progress);
+
+  let scrollFrame = 0;
+  const updateProgress = () => {
+    window.cancelAnimationFrame(scrollFrame);
+    scrollFrame = window.requestAnimationFrame(() => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
+      progress.style.transform = `scaleX(${Math.max(0, Math.min(1, ratio))})`;
+    });
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  if ('IntersectionObserver' in window) {
+    const counterObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting || entry.target.dataset.counted === 'true') return;
+        entry.target.dataset.counted = 'true';
+        const strong = entry.target.querySelector('[data-i18n]');
+        if (!strong) return;
+        const finalText = strong.textContent;
+        const digitMatch = finalText.match(/\d+/);
+        if (!digitMatch || reduceMotion) {
+          strong.textContent = finalText;
+          return;
+        }
+        const value = Number(entry.target.dataset.counter || digitMatch[0]);
+        let frame = 0;
+        const frames = 18;
+        const timer = window.setInterval(() => {
+          frame += 1;
+          const current = Math.round(value * frame / frames);
+          strong.textContent = finalText.replace(digitMatch[0], String(current));
+          if (frame >= frames) {
+            window.clearInterval(timer);
+            strong.textContent = finalText;
+          }
+        }, 45);
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-counter]').forEach(tile => counterObserver.observe(tile));
+  }
+
+  let typewriterTimer = 0;
+  let typewriterRun = 0;
+  let typewriterCycle = 0;
+  let typewriterValues = [];
+
+  const startTypewriter = dictionary => {
+    window.clearTimeout(typewriterTimer);
+    const role = document.getElementById('role-typewriter');
+    if (!role) return;
+
+    typewriterValues = [dictionary['home.role'], dictionary['home.goal']].filter(Boolean);
+    typewriterRun = 0;
+    typewriterCycle = 0;
+
+    if (reduceMotion || typewriterValues.length < 2) {
+      role.textContent = typewriterValues[0] || role.textContent;
+      return;
+    }
+
+    const cycle = () => {
+      const text = typewriterValues[typewriterCycle % typewriterValues.length];
+      const characters = Array.from(text);
+      role.textContent = '';
+      typewriterRun = 0;
+
+      const type = () => {
+        if (typewriterRun < characters.length) {
+          role.textContent += characters[typewriterRun];
+          typewriterRun += 1;
+          typewriterTimer = window.setTimeout(type, 55);
+        } else {
+          typewriterTimer = window.setTimeout(() => {
+            role.textContent = '';
+            typewriterCycle += 1;
+            typewriterTimer = window.setTimeout(cycle, 180);
+          }, 2200);
+        }
+      };
+      type();
+    };
+    cycle();
+  };
+
+  document.addEventListener('i18n:loaded', event => {
+    startTypewriter(event.detail.dictionary);
+  });
+
+  document.querySelectorAll('[data-glitch]').forEach(element => {
+    element.dataset.text = element.textContent.trim();
+  });
+  const brand = document.querySelector('.brand');
+  if (brand) brand.dataset.text = brand.textContent.trim();
 })();

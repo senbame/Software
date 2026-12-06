@@ -55,6 +55,13 @@
         }
       });
 
+      document.querySelectorAll('[data-i18n-aria]').forEach(element => {
+        const key = element.dataset.i18nAria;
+        if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
+          element.setAttribute('aria-label', dictionary[key]);
+        }
+      });
+
       const titleKey = document.body.dataset.titleKey;
       const descriptionKey = document.body.dataset.descriptionKey;
       if (titleKey && dictionary[titleKey]) document.title = dictionary[titleKey];
@@ -75,6 +82,7 @@
       if (fallback) fallback.hidden = true;
       attachLanguageHandlers();
       updateLinks();
+      document.dispatchEvent(new CustomEvent('i18n:loaded', { detail: { language: code, dictionary } }));
     } catch (error) {
       if (fallback) {
         fallback.hidden = false;
