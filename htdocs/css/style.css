@@ -523,6 +523,18 @@ main {
   .footer-inner { align-items: flex-start; }
 }
 
+/* Mobile hero name fit */
+@media (max-width: 719px) {
+  .hero-copy h1 {
+    font-size: clamp(2.25rem, 12.5vw, 3rem);
+    line-height: .94;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+    text-wrap: balance;
+  }
+}
+
 /* Typography contrast and readable surfaces */
 .game-hero, .page-header, .section, .hud, .marquee, .site-footer {
   background-color: color-mix(in srgb, var(--surface-0) 88%, transparent);
