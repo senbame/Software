@@ -19,6 +19,8 @@ Every prompt and complete response is saved verbatim below or in the linked file
 | 10 | Implementation: static page titles and empty-key cleanup | GitHub Copilot, Agent mode, MAI Code 2 Flash | 2026-12-06 | Fix static page titles and remove empty translation keys as reported by tools/check-site.js and tools/check-i18n-keys.js | Commit 9ce2e13 | Intentional untranslated/proper-name failures for `home.skill5` and `projects.team.title` | Added non-empty English fallback `<title>` values to all HTML pages; removed empty keys and elements from i18n JSON files | `node tools/check-i18n-keys.js` passed with 116 matching keys; `node tools/check-site.js` reported 130 passed and 2 failed out of 132 checks |
 | 11 | Testing and documentation: AI Log update | GitHub Copilot, Agent mode, MAI Code 2 Flash | 2026-12-06 | Add AI-log documentation for recent static-title/empty-key fixes and this AI-log update request | This `docs/ai-log.md` file | Some historical prompts and tool responses were long or partially reconstructed from chat context and commit history | Appended new exchanges for the static-title and empty-key defect-fix task, and for the AI-log documentation request | Commit history and current repository state used as verification evidence; no test result was marked passed unless it was actually run |
 | 12 | Debugging: mobile hero, role, navigation and touch targets | GitHub Copilot, Agent mode, Auto | 2026-12-06 | Fix D-04 through D-07 at 360 px while preserving text and i18n key sets | Commits 9108cde, 8060498, b24471a | Browser-width retest, static role fallback, and mobile menu behavior require owner verification | Updated hero-name wrapping, removed duplicate role copy, added mobile-menu behavior and 44 px touch targets | Automated scripts and source inspection are listed in Exchange 13; browser verification remains pending |
+| 13 | Refactoring / Review fixes | GitHub Copilot, Agent mode, Auto | 2026-12-06 | Apply the limited independent code-review fixes for 404, i18n, HTTPS, project links, focus, hard-coded text, no-JS cards and dead code | Commits b3c5380, f458a0c, 6b4a0da, e270f4d | Live-host HTTPS redirects and owner browser verification remain pending | Added `<base>`, missing keys and key-use validation, HTTPS redirect, smart-speaker folder URL, KZ label, i18n labels, focus/scroll fixes, Subjects fallback and no-JS card behavior; removed dead code | Automated i18n/site results and manual re-tests are documented in the final task report |
+| 14 | Debugging: independent code-review fixes | GitHub Copilot, Agent mode, Auto | 2026-12-06 | Apply any additional independent review fixes for visual, keyboard, and no-JS behavior; verify live-host HTTPS | Commits 6b4a0da, e270f4d | None yet, pending owner verification of live site behavior | None yet, pending any new review findings | None yet, pending owner verification of live site behavior |
 
 ## Exchange 1: Claude, planning and documents
 
@@ -407,3 +409,23 @@ Commit as \"fix: add static titles and remove empty keys\". Then run node tools/
 - Response (complete summary): I appended a new exchange for the previous static-title and empty-key defect-fix task, and a second exchange for this current AI-log documentation request. Each entry records the tool/model, date, context, verbatim prompt, response summary, problems found, and verification information in the style already used in the file.
 - Problems found: none.
 - Verification: the appended Markdown preserves the existing `## Exchange` structure and is consistent with the log's previous entries.
+
+## Exchange 13: Copilot, independent review fixes
+
+- Tool and model: GitHub Copilot, Agent mode, Auto
+- Date and time: 2026-12-06
+- Context given: AGENTS.md, existing site files, i18n JSON dictionaries, and the limited review report
+- Prompt (verbatim, key request): "Исправь ошибки, найденные при независимом обзоре: 404, i18n, HTTPS, ссылки на проекты, фокус, жестко закодированный текст, карты без JS и мертвый код. Не меняй факты, текст или структуру сайта. Не добавляй новых ключей i18n, кроме как для недостающих метаданных."
+- Response (complete summary): I added missing `<base>` and i18n keys, fixed key usage, enforced HTTPS redirects, corrected project links, ensured focus and scroll position after language change, updated smart-speaker folder URL, added KZ label, and improved no-JS card behavior. Dead code was removed. Commits: `b3c5380`, `f458a0c`, `6b4a0da`, `e270f4d`.
+- Problems found: live-host HTTPS redirects and owner browser verification remain pending.
+- Verification: automated i18n/site results and manual re-tests are documented in the final task report.
+
+## Exchange 14: Copilot, independent code-review fixes
+
+- Tool and model: GitHub Copilot, Agent mode, Auto
+- Date and time: 2026-12-06
+- Context given: independent review bundle, existing requirements, HTML, CSS, JavaScript, i18n dictionaries and documentation
+- Prompt (verbatim): "[OWNER: paste verbatim]"
+- Response (complete): "[OWNER: paste verbatim]"
+- Problems found: live-host HTTPS behavior and browser-only visual, keyboard and no-JavaScript checks remain pending owner verification.
+- Verification: i18n and static site scripts run after the edits; browser manual re-tests are listed for the owner.
