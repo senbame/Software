@@ -38,7 +38,7 @@ const jsDir = path.join(htdocs, 'js');
 for (const file of fs.readdirSync(jsDir).filter(name => name.endsWith('.js'))) {
   const code = fs.readFileSync(path.join(jsDir, file), 'utf8');
   for (const match of code.matchAll(/["']([A-Za-z][\w-]*(?:\.[A-Za-z0-9_-]+)+)["']/g)) {
-    referencedKeys.add(match[1]);
+    if (!/\.(html|css|js|json)$/i.test(match[1])) referencedKeys.add(match[1]);
   }
 }
 

@@ -108,7 +108,7 @@
   pointer-events: none;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 body {
   margin: 0;
   min-width: 0;
@@ -658,33 +658,6 @@ html.js [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
 .cube-bottom { transform: rotateX(-90deg) translateZ(calc(clamp(86px, 11vw, 126px) / 2)); }
 @keyframes cube-spin { to { transform: rotateX(-18deg) rotateY(392deg); } }
 
-/* Glitch */
-[data-glitch], .brand {
-  position: relative;
-}
-[data-glitch]::before, [data-glitch]::after,
-.brand::before, .brand::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-[data-glitch]:hover::before, [data-glitch]:focus-visible::before,
-.brand:hover::before, .brand:focus-visible::before {
-  opacity: .65;
-  transform: translate(-2px, 1px);
-  color: #54a7ff;
-  clip-path: inset(15% 0 55% 0);
-}
-[data-glitch]:hover::after, [data-glitch]:focus-visible::after,
-.brand:hover::after, .brand:focus-visible::after {
-  opacity: .65;
-  transform: translate(2px, -1px);
-  color: var(--accent);
-  clip-path: inset(55% 0 12% 0);
-}
-
 /* Progress */
 .scroll-progress {
   position: fixed;
@@ -735,7 +708,6 @@ html.js [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
 
 @media (prefers-reduced-motion: reduce) {
   .cube { animation: none; transform: rotateX(-18deg) rotateY(32deg); }
-  [data-glitch]::before, [data-glitch]::after, .brand::before, .brand::after { display: none; }
   .flip-card-inner, .flip-card.is-flipped .flip-card-inner, .flip-card:focus-within .flip-card-inner { transform: none; }
   .flip-card-front, .flip-card-back { position: relative; backface-visibility: visible; transform: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
@@ -1041,3 +1013,4 @@ button {
 .button {
   padding-inline: .75rem;
 }
+html:not(.js) .flip-card-toggle { display: none; }
