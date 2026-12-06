@@ -1017,3 +1017,34 @@ html.js [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
   .primary-navigation,
   .primary-navigation.is-open { display: block; }
 }
+
+/* Accessible 44px touch targets */
+.primary-navigation a,
+.menu-button,
+.language-button,
+.footer-links a,
+.button,
+button {
+  min-height: 44px;
+}
+.primary-navigation a,
+.menu-button,
+.language-button,
+.footer-links a,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.primary-navigation ul,
+.language-selector,
+.footer-links {
+  gap: .5rem;
+}
+.menu-button,
+.language-button,
+.footer-links a,
+.button {
+  padding-inline: .75rem;
+}
