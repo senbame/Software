@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-labelledby="title description">
+  <title id="title">Profile placeholder</title>
+  <desc id="description">A generic placeholder illustration for future profile content.</desc>
+  <rect width="640" height="400" fill="#e9eef7"/>
+  <circle cx="320" cy="155" r="72" fill="#c8d5eb"/>
+  <path d="M180 360c18-82 82-126 140-126s122 44 140 126" fill="#c8d5eb"/>
+  <path d="M48 48h544v304H48z" fill="none" stroke="#aebbd0" stroke-width="4" stroke-dasharray="12 10"/>
+</svg>

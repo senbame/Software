@@ -1,0 +1,179 @@
+:root {
+  --color-bg: #f7f9fc;
+  --color-surface: #ffffff;
+  --color-text: #172033;
+  --color-muted: #596579;
+  --color-primary: #175cd3;
+  --color-primary-hover: #124aa9;
+  --color-border: #d7deea;
+  --color-focus: #ffb800;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+  --container: 72rem;
+  --radius: 0.75rem;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+img { max-width: 100%; height: auto; }
+a { color: var(--color-primary); }
+a:hover { color: var(--color-primary-hover); }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; }
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -10rem;
+  z-index: 1000;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+}
+.skip-link:focus { top: var(--space-2); }
+
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+.header-inner, .footer-inner, .container {
+  width: min(calc(100% - 2rem), var(--container));
+  margin-inline: auto;
+}
+.header-inner {
+  display: grid;
+  gap: var(--space-3);
+  align-items: center;
+  padding-block: var(--space-4);
+}
+.brand {
+  color: var(--color-text);
+  font-weight: 800;
+  text-decoration: none;
+}
+.primary-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.primary-nav a {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: 999px;
+  text-decoration: none;
+}
+.primary-nav a[aria-current="page"] {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+.language-switcher { display: flex; gap: var(--space-2); }
+.language-switcher button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.language-switcher button[aria-current="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+main.container { padding-block: var(--space-6); }
+main:focus { outline: none; }
+h1, h2 { line-height: 1.2; }
+h1 { margin-top: 0; font-size: clamp(2rem, 8vw, 3.5rem); }
+h2 { font-size: clamp(1.35rem, 4vw, 1.75rem); }
+.lead { max-width: 48rem; color: var(--color-muted); font-size: 1.125rem; }
+.card-grid {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+.card {
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+.placeholder-image {
+  width: 100%;
+  max-width: 18rem;
+  aspect-ratio: 16 / 10;
+  margin-block: var(--space-5);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+  object-fit: cover;
+  background: #e9eef7;
+}
+.content-list { padding-left: 1.25rem; }
+.contact-email { font-weight: 700; }
+
+.i18n-fallback {
+  margin: 0;
+  padding: var(--space-3);
+  border-bottom: 1px solid #8a4b00;
+  background: #fff4d6;
+  color: #633700;
+  text-align: center;
+}
+.site-footer {
+  margin-top: var(--space-8);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+.footer-inner { padding-block: var(--space-5); }
+.footer-inner p { margin: 0 0 var(--space-2); }
+
+@media (min-width: 48rem) {
+  .header-inner {
+    grid-template-columns: auto 1fr auto;
+  }
+  .primary-nav { justify-self: center; }
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #111827;
+    --color-surface: #1f2937;
+    --color-text: #f4f7fb;
+    --color-muted: #c1cada;
+    --color-primary: #75a7ff;
+    --color-primary-hover: #a8c7ff;
+    --color-border: #3a4658;
+  }
+}
