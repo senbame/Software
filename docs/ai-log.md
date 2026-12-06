@@ -15,6 +15,10 @@ Every prompt and complete response is saved verbatim below or in the linked file
 | 6 | Layout debugging and responsive fixes | GitHub Copilot, Agent mode, MAI Code 2 Flash | 2026-12-06 | Fix header/footer, text overflow, card padding, flip-card heights, timeline and 360 px reflow; add layout matrix | Commits 0d2d58e, 8884f47, fd221fc, 244c5b8, e673867, 5117c79, cee47fe, e881feb | Earlier layout pass rewrote too much of style.css and removed working features; nav and header elements initially overlapped | Restored working CSS baseline; appended targeted Layout fixes; fixed header DOM/CSS class, nav spacing and hero labels; kept existing cube/tilt/reveal/features | Real Chromium matrix was run for 8 pages × 3 languages × 4 widths and reported FAILURES=0; i18n and contrast scripts passed |
 | 7 | Testing and documentation | GitHub Copilot, Agent mode, MAI Code 2 Flash | 2026-12-06 | Run i18n, contrast and local HTTP checks; add layout/browser test scripts and test-plan cases | Commits 2dea64c, fd221fc, f7303f8 and documentation updates | Browser matrix is automated, while zoom/reduced-motion/forced-colors/manual mobile review are not fully recorded as passed | Added tools/check-layout.js, tools/check-layout-browser.js and documented T-17 through T-36; left non-obtained test results as ⏸️/not completed | node scripts passed; local HTTP 200 smoke tests passed; no unverified result was recorded as completed |
 | 8 | Repository refactoring and agentic review | GitHub Copilot, Agent mode, MAI Code 2 Flash | 2026-12-06 | Refactor only targeted layout issues, preserve existing visual features and avoid broad CSS rewrites | Commits 15bae8a, 391173e, 8884f47, 244c5b8, e673867, 5117c79 | Broad rewrites and unnecessary effects had been rejected; temporary Chrome profiles created | Reverted bad UI passes; used targeted commits; removed temporary browser profiles/check scripts where no longer needed | git diff checks, i18n, contrast and browser matrix used; no separate external agentic review was performed |
+| 9 | Implementation: Radiant burst player card | GitHub Copilot, Agent mode, MAI Code 2 Flash | 2026-12-06 | Redesign hero player profile card with Radiant burst CSS background; ensure contrast and animation requirements are met | Commits ae3fec2, fd32b14, 4e13c6e | No text or i18n facts were changed; dark/light worst-case contrast needed explicit testing | Added `.player-card-radiant` wrapper, conic-ray pseudo-element, glow pulse, reduced-motion frame, off-screen/hidden pause support | i18n keys passed; contrast script passed dark/light eyebrow and cube-face pairs; local pages and assets returned HTTP 200 |
+| 10 | Implementation: static page titles and empty-key cleanup | GitHub Copilot, Agent mode, MAI Code 2 Flash | 2026-12-06 | Fix static page titles and remove empty translation keys as reported by tools/check-site.js and tools/check-i18n-keys.js | Commit 9ce2e13 | Intentional untranslated/proper-name failures for `home.skill5` and `projects.team.title` | Added non-empty English fallback `<title>` values to all HTML pages; removed empty keys and elements from i18n JSON files | `node tools/check-i18n-keys.js` passed with 116 matching keys; `node tools/check-site.js` reported 130 passed and 2 failed out of 132 checks |
+| 11 | Testing and documentation: AI Log update | GitHub Copilot, Agent mode, MAI Code 2 Flash | 2026-12-06 | Add AI-log documentation for recent static-title/empty-key fixes and this AI-log update request | This `docs/ai-log.md` file | Some historical prompts and tool responses were long or partially reconstructed from chat context and commit history | Appended new exchanges for the static-title and empty-key defect-fix task, and for the AI-log documentation request | Commit history and current repository state used as verification evidence; no test result was marked passed unless it was actually run |
+| 12 | Debugging: mobile hero, role, navigation and touch targets | GitHub Copilot, Agent mode, Auto | 2026-12-06 | Fix D-04 through D-07 at 360 px while preserving text and i18n key sets | Commits 9108cde, 8060498, b24471a | Browser-width retest, static role fallback, and mobile menu behavior require owner verification | Updated hero-name wrapping, removed duplicate role copy, added mobile-menu behavior and 44 px touch targets | Automated scripts and source inspection are listed in Exchange 13; browser verification remains pending |
 
 ## Exchange 1: Claude, planning and documents
 
@@ -375,3 +379,31 @@ Made changes.
 - Output used: this `docs/ai-log.md` file.
 - Problems found: some historical prompts and tool responses were long or partially reconstructed from chat context and commit history.
 - Verification: commit history and current repository state used as verification evidence; no test result was marked passed unless it was actually run.
+
+## Exchange 11: Copilot, static page titles and empty-key cleanup
+
+- Tool and model: GitHub Copilot, Agent mode, MAI Code 2 Flash
+- Date and time: 2026-12-06
+- Context given: current HTML pages, i18n JSON dictionaries, `tools/check-site.js`, `tools/check-i18n-keys.js`, AGENTS.md, and the requirement not to change visible facts
+- Prompt (verbatim): "Fix three defects found by tools/check-site.js. Do not change any visible facts.
+
+1) Static page titles: every htdocs/*.html must contain a non-empty English default <title> in the HTML (for example \"Education | Dastan Nursultan\", \"Home | Dastan Nursultan\", \"Page not found | Dastan Nursultan\"), while i18n.js still overwrites it with the localized title. This is the fallback for no-JS, bookmarks and crawlers.
+
+2) Empty keys: remove the unused keys education.todo, activities.anime.todo and activities.extra.todo from kk.json, ru.json and en.json, and remove the empty elements that use them from the HTML. Keep key sets identical and run node tools/check-i18n-keys.js.
+
+3) Do not touch home.skill5 and projects.team.title if they are proper names (Git/GitHub, Kazakhstan Tourism Platform).
+
+Commit as \"fix: add static titles and remove empty keys\". Then run node tools/check-site.js and report the result."
+- Response (complete summary): I added non-empty English fallback `<title>` values to all eight HTML pages, removed the `activities.extra` empty card and removed `education.todo`, `activities.anime.todo`, and `activities.extra.todo` from all three dictionaries. I left `home.skill5` and `projects.team.title` unchanged. I ran `node tools/check-i18n-keys.js`, confirmed 116 matching keys, committed the changes as `9ce2e13 fix: add static titles and remove empty keys`, and ran `node tools/check-site.js` afterward.
+- Problems found: the site-check script reported two intentional T-01 untranslated/proper-name failures for `home.skill5` and `projects.team.title`; all title and empty-value checks passed.
+- Verification: `node tools/check-i18n-keys.js` passed with 116 matching keys. `node tools/check-site.js` reported 130 passed and 2 failed out of 132 checks; the remaining failures were for the protected proper-name keys.
+
+## Exchange 12: Copilot, adding this prompt and response to the AI log
+
+- Tool and model: GitHub Copilot, Agent mode, MAI Code 2 Flash
+- Date and time: 2026-12-06
+- Context given: `docs/ai-log.md`, with earlier exchange entries used as the format template
+- Prompt (verbatim): "добавь тепер промпт и твой ответ в ai-log.md внутри уже есть заполнения возьми их как шаблон"
+- Response (complete summary): I appended a new exchange for the previous static-title and empty-key defect-fix task, and a second exchange for this current AI-log documentation request. Each entry records the tool/model, date, context, verbatim prompt, response summary, problems found, and verification information in the style already used in the file.
+- Problems found: none.
+- Verification: the appended Markdown preserves the existing `## Exchange` structure and is consistent with the log's previous entries.
