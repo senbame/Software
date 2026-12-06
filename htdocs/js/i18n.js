@@ -47,6 +47,8 @@
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const dictionary = await response.json();
 
+      window.siteDictionary = dictionary;
+
       document.documentElement.lang = code;
       document.querySelectorAll('[data-i18n]').forEach(element => {
         const key = element.dataset.i18n;

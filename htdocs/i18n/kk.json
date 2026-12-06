@@ -83,6 +83,8 @@
   "projects.team.stack": "Frontend: Angular 17+, TypeScript, CSS3, RxJS. Backend: Django, Django REST Framework, SQLite, JWT аутентификациясы, CORS. Құралдар: Postman, Git.",
   "projects.team.role": "Менің рөлім: Full-Stack Developer",
   "projects.team.role.details": "3 адамдық командада full-stack әзірлеуші ретінде backend-та Django REST API және frontend-та Angular интерфейсімен жұмыс жасадым.",
+  "projects.flip.details": "Мәліметтерді көрсету",
+  "projects.flip.front": "Алдыға оралу",
   "plans.heading": "Жоспарлар",
   "plans.intro": "Менің Data Science оқу жол картам:",
   "plans.step1": "Linear Algebra-ны оқып жатырмын",

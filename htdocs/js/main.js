@@ -148,6 +148,7 @@ document.documentElement.classList.add('js');
   };
 
   document.addEventListener('i18n:loaded', event => {
+    document.querySelectorAll('.flip-card-toggle').forEach(setFlipText);
     startTypewriter(event.detail.dictionary);
   });
 
@@ -156,4 +157,34 @@ document.documentElement.classList.add('js');
   });
   const brand = document.querySelector('.brand');
   if (brand) brand.dataset.text = brand.textContent.trim();
+
+  const setFlipText = button => {
+    const flipped = button.getAttribute('aria-pressed') === 'true';
+    const key = flipped ? 'projects.flip.front' : 'projects.flip.details';
+    const dictionary = window.siteDictionary;
+    button.textContent = dictionary && dictionary[key] ? dictionary[key] : (flipped ? 'Back to front' : 'Show details');
+  };
+
+  document.querySelectorAll('.flip-card-toggle').forEach(button => {
+    button.addEventListener('click', () => {
+      const card = button.closest('.flip-card');
+      if (!card) return;
+      const flipped = button.getAttribute('aria-pressed') === 'true';
+      button.setAttribute('aria-pressed', String(!flipped));
+      card.classList.toggle('is-flipped', !flipped);
+      setFlipText(button);
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    const lineObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          lineObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.draw-line').forEach(line => lineObserver.observe(line));
+  }
 })();

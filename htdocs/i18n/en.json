@@ -83,6 +83,8 @@
   "projects.team.stack": "Frontend: Angular 17+, TypeScript, CSS3, RxJS. Backend: Django, Django REST Framework, SQLite, JWT authentication, CORS. Tools: Postman, Git.",
   "projects.team.role": "My role: Full-Stack Developer",
   "projects.team.role.details": "Full-stack contributor in a team of 3: worked on both the Django REST API backend and the Angular frontend interface.",
+  "projects.flip.details": "Show details",
+  "projects.flip.front": "Back to front",
   "plans.heading": "Plans",
   "plans.intro": "My Data Science learning roadmap:",
   "plans.step1": "Studying Linear Algebra",
