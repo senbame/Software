@@ -722,7 +722,7 @@ html.js [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
 /* Flip foundations */
 .flip-card { perspective: 1200px; }
 .flip-card-inner { position: relative; min-height: 240px; transform-style: preserve-3d; transition: transform .55s ease; }
-.flip-card.is-flipped .flip-card-inner, .flip-card:focus-within .flip-card-inner { transform: rotateY(180deg); }
+.flip-card.is-flipped .flip-card-inner { transform: rotateY(180deg); }
 .flip-card-front, .flip-card-back {
   position: absolute;
   inset: 0;
@@ -783,8 +783,7 @@ html.js [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
 /* 3D effect layering */
 .network-background { z-index: 0; }
 .site-header, main, .site-footer, noscript { position: relative; z-index: 1; }
-.flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
-.flip-card.is-flipped .flip-card-inner, .flip-card:focus-within .flip-card-inner { transform: rotateY(180deg); }
+.flip-card.is-flipped .flip-card-inner { transform: rotateY(180deg); }
 
 /* Layout fixes */
 .footer-inner {

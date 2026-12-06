@@ -192,17 +192,6 @@ document.documentElement.classList.add('js');
         setCardFlipped(card, !card.classList.contains('is-flipped'));
       });
     }
-
-    card.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse') setCardFlipped(card, true);
-    });
-    card.addEventListener('pointerleave', event => {
-      if (event.pointerType === 'mouse') setCardFlipped(card, false);
-    });
-    card.addEventListener('focusin', () => setCardFlipped(card, true));
-    card.addEventListener('focusout', event => {
-      if (!card.contains(event.relatedTarget)) setCardFlipped(card, false);
-    });
   });
 
   if ('IntersectionObserver' in window) {
