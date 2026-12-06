@@ -159,20 +159,49 @@ document.documentElement.classList.add('js');
   if (brand) brand.dataset.text = brand.textContent.trim();
 
   const setFlipText = button => {
-    const flipped = button.getAttribute('aria-pressed') === 'true';
+    const card = button.closest('.flip-card');
+    const flipped = card ? card.classList.contains('is-flipped') : button.getAttribute('aria-pressed') === 'true';
     const key = flipped ? 'projects.flip.front' : 'projects.flip.details';
     const dictionary = window.siteDictionary;
     button.textContent = dictionary && dictionary[key] ? dictionary[key] : (flipped ? 'Back to front' : 'Show details');
   };
 
-  document.querySelectorAll('.flip-card-toggle').forEach(button => {
-    button.addEventListener('click', () => {
-      const card = button.closest('.flip-card');
-      if (!card) return;
-      const flipped = button.getAttribute('aria-pressed') === 'true';
-      button.setAttribute('aria-pressed', String(!flipped));
-      card.classList.toggle('is-flipped', !flipped);
-      setFlipText(button);
+  const setCardFlipped = (card, flipped) => {
+    const front = card.querySelector('.flip-card-front');
+    const back = card.querySelector('.flip-card-back');
+    const button = card.querySelector('.flip-card-toggle');
+    card.classList.toggle('is-flipped', flipped);
+    if (button) button.setAttribute('aria-pressed', String(flipped));
+    if (front) {
+      front.setAttribute('aria-hidden', String(flipped));
+      if (flipped) front.setAttribute('inert', ''); else front.removeAttribute('inert');
+    }
+    if (back) {
+      back.setAttribute('aria-hidden', String(!flipped));
+      if (flipped) back.removeAttribute('inert'); else back.setAttribute('inert', '');
+    }
+    if (button) setFlipText(button);
+  };
+
+  document.querySelectorAll('.flip-card').forEach(card => {
+    const button = card.querySelector('.flip-card-toggle');
+    setCardFlipped(card, false);
+
+    if (button) {
+      button.addEventListener('click', () => {
+        setCardFlipped(card, !card.classList.contains('is-flipped'));
+      });
+    }
+
+    card.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') setCardFlipped(card, true);
+    });
+    card.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'mouse') setCardFlipped(card, false);
+    });
+    card.addEventListener('focusin', () => setCardFlipped(card, true));
+    card.addEventListener('focusout', event => {
+      if (!card.contains(event.relatedTarget)) setCardFlipped(card, false);
     });
   });
 
