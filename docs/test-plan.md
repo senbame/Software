@@ -35,6 +35,16 @@
 
 Automated checks: T-03 (script), T-06 (link checker), T-09 and T-16 (Lighthouse, axe). Manual checks: the rest.
 
+### Radiant burst visual checks
+
+| ID | Covers | Steps | Expected | Actual | Result |
+|---|---|---|---|---|---|
+| T-27 | Reduced motion | Enable prefers-reduced-motion and open Home | Rays and central glow are static; no ray/cube rotation or pulse | ⏳ | ⏳ |
+| T-28 | Light/dark player-card contrast | Toggle OS theme and inspect Player profile/eyebrow and cube faces | Text stays readable against the brightest ray area and semitransparent chip | ⏳ | ⏳ |
+| T-29 | 360 px overflow | Open Home at 360 px and rotate/resize to 768 px and 1280 px | Rays fill card, no horizontal page scroll or clipped cube shadow | ⏳ | ⏳ |
+| T-30 | Keyboard focus | Tab to Home card/buttons and enable visible focus | Card and controls keep visible WCAG focus without ray/pseudo-element focus | ⏳ | ⏳ |
+| T-31 | Language layout | Switch kk/ru/en on Home | Eyebrow and hero remain within card at 360 px and larger widths | ⏳ | ⏳ |
+
 ## Requirements traceability matrix
 
 | Acceptance criterion | Requirement | Story | Test | Result |

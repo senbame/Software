@@ -20,6 +20,7 @@
 | Icons | none | Own SVG or an MIT/ISC licensed icon set (record name, version, license) | MIT or ISC | ✏️ |
 | Fonts | none | System font stack, or a self-hosted font with an open license (for example OFL) | OFL or system | ✏️ |
 | Official Valorant or anime artwork, logos, screenshots | none | **Not used** (copyright of Riot Games and studios) | Excluded | ✅ |
+| Radiant burst player-card background | none | Own CSS pseudo-elements and existing variables | MIT (own work) | ✅ |
 
 Project names, game and anime titles may be mentioned as text, with no logos or artwork.
 

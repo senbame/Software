@@ -168,3 +168,6 @@ htdocs/ (index, education, subjects, activities, projects, plans, contact, 404 .
 docs/ (requirements.md, design.md, diagrams/, content-inventory.md, ai-log.md, test-plan.md)
 README.md, AGENTS.md, LICENSE, .gitignore
 ```
+
+- **Player card — Radiant burst:** own pure-CSS rotating conic rays with a masked falloff, soft central coral glow and bottom panel fade. Tunable tokens: `--rays-color`, `--rays-opacity`, `--rays-width`, `--rays-gap`, `--rays-duration` and `--rays-glow-opacity`. Rays are contained by a dedicated wrapper, remain behind the player content/cube, and pause off-screen or when the page is hidden.
+- Reduced motion keeps a static ray frame. The light theme lowers ray/glow opacity; `prefers-contrast: more` reduces it further, and forced colors hide the decorative layer.
