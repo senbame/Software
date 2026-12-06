@@ -104,16 +104,5 @@
   "meta.404": "Запрошенная страница не найдена.",
   "404.heading": "Страница не найдена",
   "404.text": "Запрошенная страница не найдена.",
-  "404.home": "На главную",
-  "hud.year.value": "3 курс",
-  "hud.year.label": "Год обучения",
-  "hud.major.value": "Информационные системы",
-  "hud.major.label": "KBTU",
-  "hud.rank.value": "Ascendant 1",
-  "hud.rank.label": "Ранг в Valorant",
-  "hud.languages.value": "3",
-  "hud.languages.label": "Языка",
-  "plans.status.studying": "Изучаю",
-  "plans.status.practicing": "Практикую",
-  "plans.status.next": "Далее"
+  "404.home": "На главную"
 }
