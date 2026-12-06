@@ -104,5 +104,16 @@
   "meta.404": "The requested page could not be found.",
   "404.heading": "Page not found",
   "404.text": "The requested page could not be found.",
-  "404.home": "Back to home"
+  "404.home": "Back to home",
+  "hud.year.value": "Year 3",
+  "hud.year.label": "Study year",
+  "hud.major.value": "Information Systems",
+  "hud.major.label": "KBTU",
+  "hud.rank.value": "Ascendant 1",
+  "hud.rank.label": "Valorant rank",
+  "hud.languages.value": "3",
+  "hud.languages.label": "Languages",
+  "plans.status.studying": "Studying",
+  "plans.status.practicing": "Practicing",
+  "plans.status.next": "Next"
 }
