@@ -143,6 +143,10 @@ flowchart LR
 - Subtle CSS-only animations: fade and slide-in on scroll, hover glitch on links. Disabled when prefers-reduced-motion is set.
 - A light theme option through a toggle or prefers-color-scheme.
 - No official Valorant or anime artwork. Use own SVG shapes, patterns and text.
+- The home hero uses a fixed canvas network background with reduced-motion static rendering; the CSS background adds an accent radial glow and diagonal grid.
+- Desktop cards, HUD tiles and timeline cards use a pointer-driven 3D tilt and moving glare. Touch devices and reduced-motion mode do not enable tilt or rotation.
+- The hero player-card contains a six-face CSS 3D cube; it becomes a static isometric pose when reduced motion is requested.
+- Project cards provide accessible front/back flip content; timelines draw their lines on scroll, and all information remains visible when motion is reduced.
 
 ### 4.9 Repository structure
 

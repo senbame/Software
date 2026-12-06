@@ -15,7 +15,8 @@
 | Contact and privacy statement | kk, ru, en | Student, see 3.5 | Own work | ✅ |
 | UI labels, buttons, validation and error messages, page titles, meta descriptions | kk, ru, en | Student, AI-assisted | Own work | ⏳ |
 | Profile photo (optional) | none | Student's own photo; no other people in it | Own work | ✏️ |
-| Decorative graphics and background | none | Own CSS and SVG, or an openly licensed set (record exact name and license) | CC0, MIT or own | ✏️ |
+| Decorative graphics and background | none | Own CSS, inline SVG and canvas code | MIT (own work) | ✅ |
+| 3D hero cube, loadout SVG icons and canvas network | none | Own CSS/SVG/canvas code | MIT (own work) | ✅ |
 | Icons | none | Own SVG or an MIT/ISC licensed icon set (record name, version, license) | MIT or ISC | ✏️ |
 | Fonts | none | System font stack, or a self-hosted font with an open license (for example OFL) | OFL or system | ✏️ |
 | Official Valorant or anime artwork, logos, screenshots | none | **Not used** (copyright of Riot Games and studios) | Excluded | ✅ |

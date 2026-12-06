@@ -2,7 +2,7 @@
 
 > Legend: ✅ ready; ✏️ owner must verify or fill in; ⏳ fill in only after the work is really done. Do not record results that were not obtained.
 
-## Test plan (16 tests; at least 12 are required)
+## Test plan (20 tests; at least 12 are required)
 
 | ID | Covers | Steps | Expected | Actual | Result |
 |---|---|---|---|---|---|
@@ -22,6 +22,10 @@
 | T-14 | AC-10, NFR-04 | Read every page in all languages and the repository | No phone, address, student ID, grades or documents | ⏳ | ⏳ |
 | T-15 | NFR-05, FR-08 | On the public HTTPS URL check certificate, mixed content, console and Kazakh characters | HTTPS works; no mixed content; characters correct | ⏳ | ⏳ |
 | T-16 | NFR-06 | Run Lighthouse mobile performance; check page weight | At least 85; each page under 1.5 MB | ⏳ | ⏳ |
+| T-17 | Reduced motion, 360 px | Enable prefers-reduced-motion and open every page at 360 px | Cube is static, canvas has one static frame, cards/timelines do not animate, no horizontal scroll | ⏳ | ⏳ |
+| T-18 | Project flip keyboard access | Tab to each project card flip button and activate it | aria-pressed changes, front/back content is reachable and readable | ⏳ | ⏳ |
+| T-19 | Language switch with animations | Switch KZ/RU/EN on Home and Projects | Animated role text, aria-label, status and flip labels update in the selected language | ⏳ | ⏳ |
+| T-20 | Light/dark contrast | Open all pages in OS dark and light modes | Text and controls maintain readable contrast and visible focus | ⏳ | ⏳ |
 
 Automated checks: T-03 (script), T-06 (link checker), T-09 and T-16 (Lighthouse, axe). Manual checks: the rest.
 

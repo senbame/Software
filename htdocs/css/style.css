@@ -557,3 +557,9 @@ html.js [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
 @media (min-width: 720px) {
   .education-timeline { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
+
+/* 3D effect layering */
+.network-background { z-index: 0; }
+.site-header, main, .site-footer, noscript { position: relative; z-index: 1; }
+.flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+.flip-card.is-flipped .flip-card-inner, .flip-card:focus-within .flip-card-inner { transform: rotateY(180deg); }
