@@ -133,6 +133,7 @@ button { font: inherit; }
 main {
   max-width: 1180px;
   width: calc(100% - 2rem);
+  margin-inline: auto;
 }
 .game-hero {
   display: grid;
@@ -296,7 +297,11 @@ main {
 .manga-panel.gurren-lagann { border-right-color: var(--accent); }
 
 .site-footer { min-height: 72px; margin-top: 1rem; }
-.footer-inner { min-height: 72px; }
+.footer-inner {
+  min-height: 72px;
+  width: min(1180px, calc(100% - 2rem));
+  margin-inline: auto;
+}
 .footer-links { max-width: 100%; }
 
 @keyframes marquee { to { transform: translateX(-50%); } }
