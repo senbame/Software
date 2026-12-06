@@ -89,7 +89,7 @@
     telegram.rel = 'noopener noreferrer';
     telegram.dataset.i18n = 'footer.telegram';
     const privacy = document.createElement('a');
-    privacy.href = withLanguage('contact.html#privacy');
+    privacy.href = 'contact.html#privacy';
     privacy.dataset.i18n = 'privacy.heading';
     links.append(github, telegram, privacy);
 
