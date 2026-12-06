@@ -248,13 +248,15 @@ main {
 .game-hero .player-card { order: 2; }
 .hero-copy { order: 1; min-width: 0; }
 .hero-copy h1 {
-  max-width: 12ch;
-  color: var(--text-strong);
-  font-size: clamp(3.4rem, 9vw, 6.8rem);
-  line-height: 1;
-  letter-spacing: -.045em;
+  max-width: 100%;
+  margin: .25rem 0 1rem;
+  color: var(--text);
+  font-size: clamp(3rem, 16vw, 5.25rem);
+  font-weight: 950;
+  line-height: .88;
+  letter-spacing: -.04em;
   text-transform: uppercase;
-  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .player-card {
   min-height: 220px;
@@ -626,7 +628,7 @@ html.js [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
 /* Flip foundations */
 .flip-card { perspective: 1200px; }
 .flip-card-inner { position: relative; min-height: 240px; transform-style: preserve-3d; transition: transform .55s ease; }
-.flip-card.is-flipped .flip-card-inner { transform: rotateY(180deg); }
+.flip-card.is-flipped .flip-card-inner, .flip-card:focus-within .flip-card-inner { transform: rotateY(180deg); }
 .flip-card-front, .flip-card-back {
   position: absolute;
   inset: 0;
@@ -688,37 +690,4 @@ html.js [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
 .network-background { z-index: 0; }
 .site-header, main, .site-footer, noscript { position: relative; z-index: 1; }
 .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
-.flip-card.is-flipped .flip-card-inner { transform: rotateY(180deg); }
-
-/* Requested visual cleanup */
-.hero-copy h1 {
-  max-width: 12ch;
-  color: var(--text-strong);
-  font-size: clamp(3.4rem, 9vw, 6.8rem);
-  line-height: 1;
-  letter-spacing: -.045em;
-  text-transform: uppercase;
-  text-wrap: balance;
-}
-.brand::before, .brand::after,
-[data-glitch]::before, [data-glitch]::after { display: none !important; }
-.button:not(.secondary) {
-  color: var(--text-strong);
-  background: var(--surface-1);
-  border: 1px solid var(--border);
-}
-.button:not(.secondary):hover,
-.button:not(.secondary):focus-visible {
-  color: var(--on-accent);
-  background: var(--accent);
-  border-color: var(--accent);
-}
-.button::after { display: none; }
-.marquee {
-  color: var(--accent-strong);
-  background: var(--surface-1);
-  border-block: 1px solid var(--border);
-}
-.marquee-track span { color: var(--accent-strong); }
-.flip-card:hover .flip-card-inner,
-.flip-card.is-flipped .flip-card-inner { transform: rotateY(180deg); }
+.flip-card.is-flipped .flip-card-inner, .flip-card:focus-within .flip-card-inner { transform: rotateY(180deg); }
