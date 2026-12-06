@@ -45,6 +45,12 @@
   --accent-strong: #ff9da6;
   --on-accent: #0f1923;
   --focus: #ffb1b8;
+  --rays-color: var(--accent);
+  --rays-opacity: .24;
+  --rays-width: 6deg;
+  --rays-gap: 18deg;
+  --rays-duration: 45s;
+  --rays-glow-opacity: .35;
   --font-display: "Onest Local", "System Fallback", "Segoe UI", Arial, sans-serif;
   --font-body: "Golos Local", "System Fallback", "Segoe UI", Arial, sans-serif;
   --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -87,6 +93,8 @@
     --accent-strong: #a81927;
     --on-accent: #ffffff;
     --focus: #7d0010;
+    --rays-opacity: .16;
+    --rays-glow-opacity: .22;
   }
 }
 
@@ -259,18 +267,85 @@ main {
   overflow-wrap: anywhere;
 }
 .player-card {
-  min-height: 220px;
-  border: 2px solid var(--line);
-  background: linear-gradient(145deg, color-mix(in srgb, var(--panel) 92%, var(--accent)), var(--panel));
-  box-shadow: 0 0 36px rgba(255,70,85,.12), 0 18px 44px var(--shadow);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 }
-.player-card-inner { display: grid; justify-items: center; gap: 1rem; }
-.player-avatar {
-  width: clamp(132px, 42vw, 190px);
-  color: var(--accent);
-  border: 0;
-  background: transparent;
-  filter: drop-shadow(0 12px 18px rgba(0,0,0,.28));
+.player-card-radiant {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.player-card-radiant::before {
+  content: '';
+  position: absolute;
+  inset: -55%;
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    var(--rays-color) 0 var(--rays-width),
+    transparent var(--rays-width) var(--rays-gap)
+  );
+  opacity: calc(var(--rays-opacity) * .65);
+  transform: rotate(0deg);
+  transform-origin: center;
+  will-change: transform;
+  animation: rays-spin var(--rays-duration) linear infinite;
+}
+@supports ((-webkit-mask-image: radial-gradient(circle, #000 0 30%, transparent 68%)) or (mask-image: radial-gradient(circle, #000 0 30%, transparent 68%))) {
+  .player-card-radiant::before {
+    opacity: var(--rays-opacity);
+    -webkit-mask-image: radial-gradient(circle, #000 0 30%, transparent 68%);
+    mask-image: radial-gradient(circle, #000 0 30%, transparent 68%);
+  }
+}
+.player-card-radiant::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--accent) calc(var(--rays-glow-opacity) * 100%), transparent), transparent 55%),
+    linear-gradient(to top, var(--panel) 0, transparent 45%);
+  transform: scale(.96);
+  animation: radiant-glow 4s ease-in-out infinite;
+}
+.player-card-inner {
+  position: relative;
+  z-index: 3;
+}
+.player-card-inner > .eyebrow {
+  color: var(--text-strong);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: .45rem .75rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .18);
+  backdrop-filter: blur(6px);
+}
+.player-card.radiant-paused .player-card-radiant::before,
+.player-card.radiant-paused .player-card-radiant::after {
+  animation-play-state: paused;
+}
+@keyframes rays-spin { to { transform: rotate(360deg); } }
+@keyframes radiant-glow {
+  0%, 100% { opacity: .85; transform: scale(.96); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player-card-radiant::before,
+  .player-card-radiant::after {
+    animation: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .player-card-radiant::before { --rays-opacity: .10; }
+  .player-card-radiant::after { --rays-glow-opacity: .18; }
+}
+@media (forced-colors: active) {
+  .player-card-radiant { display: none; }
 }
 .hero-actions {
   display: grid;

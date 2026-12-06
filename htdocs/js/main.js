@@ -187,4 +187,16 @@ document.documentElement.classList.add('js');
     }, { threshold: 0.2 });
     document.querySelectorAll('.draw-line').forEach(line => lineObserver.observe(line));
   }
+
+  const playerCard = document.querySelector('.player-card');
+  if (playerCard && 'IntersectionObserver' in window) {
+    const playerObserver = new IntersectionObserver(entries => {
+      playerCard.classList.toggle('radiant-paused', !entries[0].isIntersecting);
+    }, { threshold: 0.01 });
+    playerObserver.observe(playerCard);
+
+    document.addEventListener('visibilitychange', () => {
+      playerCard.classList.toggle('radiant-paused', document.hidden);
+    });
+  }
 })();
