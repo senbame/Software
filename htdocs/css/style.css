@@ -495,12 +495,6 @@ main {
   .header-inner {
     grid-template-columns: minmax(0, 1fr) auto;
   }
-  .menu-button { display: block; }
-  .primary-navigation { display: none; grid-column: 1 / -1; }
-  .primary-navigation.is-open { display: block; }
-  .primary-navigation ul { display: grid; justify-content: initial; }
-  .primary-navigation a { white-space: normal; font-size: 1rem; }
-  .language-selector { grid-column: 2; }
   .hero-actions {
     grid-template-columns: minmax(0, 1fr);
   }
