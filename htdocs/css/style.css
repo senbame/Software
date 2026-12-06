@@ -1014,3 +1014,12 @@ button {
   padding-inline: .75rem;
 }
 html:not(.js) .flip-card-toggle { display: none; }
+
+html { scroll-padding-top: 6rem; }
+.button:focus-visible,
+.brand:focus-visible,
+.flip-card-toggle:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -4px;
+  box-shadow: 0 0 0 5px var(--surface-0);
+}
