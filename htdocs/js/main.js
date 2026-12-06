@@ -114,7 +114,7 @@ document.documentElement.classList.add('js');
     const role = document.getElementById('role-typewriter');
     if (!role) return;
 
-    typewriterValues = [dictionary['home.role'], dictionary['home.goal']].filter(Boolean);
+    typewriterValues = [dictionary['home.role']].filter(Boolean);
     typewriterRun = 0;
     typewriterCycle = 0;
 

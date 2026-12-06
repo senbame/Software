@@ -1005,3 +1005,15 @@ html.js [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
 .primary-navigation a {
   margin: 0;
 }
+
+/* Mobile navigation and role layout */
+@media (max-width: 719px) {
+  .primary-navigation { display: none; }
+  .primary-navigation.is-open { display: block; }
+  .menu-button { display: inline-flex; }
+}
+@media (min-width: 720px) {
+  .menu-button { display: none; }
+  .primary-navigation,
+  .primary-navigation.is-open { display: block; }
+}
