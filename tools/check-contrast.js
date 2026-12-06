@@ -57,7 +57,11 @@ const pairs = [
   ['light muted/surface-1', light.textMuted, light.surface1, 4.5],
   ['light accent-text/surface-1', light.accentStrong, light.surface1, 4.5],
   ['light on-accent/accent', light.onAccent, light.accent, 4.5],
-  ['light border/surface-0', light.border, light.surface0, 3]
+  ['light border/surface-0', light.border, light.surface0, 3],
+  ['dark eyebrow-chip/text', '#ffffff', '#2d2936', 4.5],
+  ['dark cube-face/text', '#ffffff', '#362b37', 4.5],
+  ['light eyebrow-chip/text', '#17212b', '#fcf3f3', 4.5],
+  ['light cube-face/text', '#17212b', '#fbeeee', 4.5]
 ];
 
 console.log('Contrast audit');
