@@ -856,9 +856,27 @@ html.js [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
   box-sizing: border-box;
 }
 .brand {
+  min-width: 44px;
   min-height: 44px;
-  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  justify-content: center;
   align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--surface-1) 92%, var(--accent));
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: .95rem;
+  font-weight: 900;
+  letter-spacing: .04em;
+  text-decoration: none;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+.brand:hover,
+.brand:focus-visible {
+  border-color: var(--accent-strong);
+  color: var(--text-strong);
 }
 .language-selector {
   display: flex;
@@ -937,129 +955,41 @@ html.js [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
   gap: max(var(--space-2), .5rem);
 }
 
-/* Cube card centering */
-.player-card {
-  display: grid;
-  place-items: center;
-  text-align: center;
-}
-.player-card-inner {
-  width: 100%;
-  min-height: 100%;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  justify-content: center;
-  justify-items: center;
-}
-.cube-wrap {
-  margin: 0 auto;
-  justify-self: center;
-  align-self: center;
-}
-
-/* Header top-row alignment */
-.header-inner {
-  width: min(1180px, 100%);
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  padding-inline: var(--space-4);
-}
-.brand { grid-column: 1; grid-row: 1; justify-self: start; }
-.menu-button { grid-column: 2; grid-row: 1; justify-self: end; }
-.language-selector { grid-column: 3; grid-row: 1; justify-self: end; width: auto; }
-.primary-navigation { grid-column: 1 / -1; grid-row: 2; }
-@media (min-width: 720px) {
-  .header-inner { grid-template-columns: auto minmax(0, 1fr) auto; }
-  .brand { grid-column: 1; }
-  .primary-navigation { grid-column: 2; grid-row: 1; }
-  .language-selector { grid-column: 3; grid-row: 1; }
-  .menu-button { display: none; }
-}
-@media (max-width: 719px) {
-  .header-inner {
-    width: 100%;
-  }
-  .primary-navigation {
-    grid-column: 1 / -1;
-  }
-}
-
-/* Header navigation and title hover fixes */
-.primary-navigation,
-.primary-navigation ul,
-.primary-navigation a {
-  min-width: 0;
-}
+/* Navigation tab spacing */
 .primary-navigation ul {
-  gap: var(--space-1);
+  gap: var(--space-4);
 }
 .primary-navigation a {
-  padding-inline: var(--space-2);
-  white-space: nowrap;
-  overflow-wrap: normal;
-}
-.hero-copy h1[data-glitch]::before,
-.hero-copy h1[data-glitch]::after,
-[data-glitch].hero-copy h1::before,
-[data-glitch].hero-copy h1::after {
-  display: none !important;
-  content: none !important;
-  opacity: 0 !important;
+  padding-inline: var(--space-3);
 }
 @media (min-width: 720px) {
-  .header-inner {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-  }
-  .primary-navigation {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: center;
-    width: min(100%, 620px);
-  }
   .primary-navigation ul {
-    display: flex;
-    justify-content: center;
-    flex-wrap: nowrap;
+    gap: var(--space-4);
   }
-  .primary-navigation a {
-    padding-inline: clamp(.35rem, .8vw, .65rem);
-    font-size: clamp(.72rem, .8vw, .82rem);
-  }
-  .language-selector {
-    grid-column: 3;
-    grid-row: 1;
-  }
-  .menu-button { display: none; }
 }
 @media (min-width: 720px) and (max-width: 1039px) {
-  .header-inner {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-  .primary-navigation {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-self: stretch;
-    width: 100%;
-  }
   .primary-navigation ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
   }
-  .language-selector {
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .menu-button { display: block; grid-column: 2; grid-row: 1; }
 }
 @media (max-width: 719px) {
-  .primary-navigation {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
   .primary-navigation ul {
-    display: grid;
+    gap: var(--space-2);
   }
-  .primary-navigation a {
-    white-space: normal;
-  }
+}
+
+/* Navigation marker cleanup */
+.primary-navigation ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: max(var(--space-1), .25rem);
+}
+.primary-navigation li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.primary-navigation a {
+  margin: 0;
 }
