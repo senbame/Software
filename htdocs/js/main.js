@@ -28,7 +28,7 @@ document.documentElement.classList.add('js');
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+    }, { threshold: 0.12 });
     revealItems.forEach(item => observer.observe(item));
   } else {
     revealItems.forEach(item => item.classList.add('is-visible'));
