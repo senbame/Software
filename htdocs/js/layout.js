@@ -19,6 +19,8 @@
 
   const header = document.querySelector('[data-site-header]');
   if (header) {
+    header.classList.add('header-inner');
+
     const brand = document.createElement('a');
     brand.className = 'brand';
     brand.href = withLanguage('index.html');
