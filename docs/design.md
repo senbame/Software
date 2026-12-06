@@ -136,6 +136,12 @@ flowchart LR
 | Lighthouse | Performance and accessibility testing | Apache-2.0 (verify) | No, testing only |
 | axe DevTools or axe-core | Accessibility testing | MPL-2.0 (verify) | No, testing only |
 
+### 4.7.1 Typography provenance
+
+- Onest 2.001 variable: display/headings/brand/navigation/buttons; OFL-licensed and self-hosted.
+- Golos Text 2.005 variable: body text and paragraphs; OFL-licensed and self-hosted.
+- System Fallback: local Segoe UI/Arial face with size-adjust/ascent/descent overrides to reduce font-loading layout shift.
+
 ### 4.8 Visual design guide
 
 - Palette (verify contrast with a checker): background #0f1923, panels #1b2733, accent coral #ff4655, text #ece8e1, muted text #9aa7b2.
@@ -147,6 +153,13 @@ flowchart LR
 - Desktop cards, HUD tiles and timeline cards use a pointer-driven 3D tilt and moving glare. Touch devices and reduced-motion mode do not enable tilt or rotation.
 - The hero player-card contains a six-face CSS 3D cube; it becomes a static isometric pose when reduced motion is requested.
 - Project cards provide accessible front/back flip content; timelines draw their lines on scroll, and all information remains visible when motion is reduced.
+
+### 4.8.1 Typography and contrast tokens
+
+- Modular fluid scale: `--step--1` through `--step-6`; body text 16-18 px, 1.65 line-height, paragraph max 72ch.
+- Headings use Onest, body uses Golos Text, labels use the system monospace stack.
+- Semantic tokens: `--text-strong`, `--text`, `--text-muted`, `--surface-0`, `--surface-1`, `--surface-2`, `--border`, `--accent`, `--accent-strong`, `--on-accent`, `--focus`.
+- Dark and light token pairs were checked with `tools/check-contrast.js`; normal text and borders meet the required 4.5:1 and 3:1 thresholds.
 
 ### 4.9 Repository structure
 

@@ -2,7 +2,7 @@
 
 > Legend: ✅ ready; ✏️ owner must verify or fill in; ⏳ fill in only after the work is really done. Do not record results that were not obtained.
 
-## Test plan (20 tests; at least 12 are required)
+## Test plan (26 tests; at least 12 are required)
 
 | ID | Covers | Steps | Expected | Actual | Result |
 |---|---|---|---|---|---|
@@ -26,6 +26,12 @@
 | T-18 | Project flip keyboard access | Tab to each project card flip button and activate it | aria-pressed changes, front/back content is reachable and readable | ⏳ | ⏳ |
 | T-19 | Language switch with animations | Switch KZ/RU/EN on Home and Projects | Animated role text, aria-label, status and flip labels update in the selected language | ⏳ | ⏳ |
 | T-20 | Light/dark contrast | Open all pages in OS dark and light modes | Text and controls maintain readable contrast and visible focus | ⏳ | ⏳ |
+| T-21 | Font glyph coverage | Open KK/RU/EN at 360 px and inspect Kazakh letters | Onest/Golos Text render ӘҒҚҢӨҰҮҺІ and Russian/Cyrillic text without missing glyph boxes | ⏳ | ⏳ |
+| T-22 | 360 px reflow | Open every page at 360 px in all languages | No horizontal scroll; nav, cards, HUD and buttons wrap or reflow | ⏳ | ⏳ |
+| T-23 | Contrast | Run `node tools/check-contrast.js`, inspect dark/light themes | Automated pairs pass; no text blends into cards, canvas or gradients | ⏳ | ⏳ |
+| T-24 | prefers-contrast/forced-colors | Enable more contrast and forced-colors modes | Borders/text strengthen and essential controls remain usable | ⏳ | ⏳ |
+| T-25 | 200% zoom/400% reflow | Zoom browser to 200% and 400% reflow | Content remains reachable with no clipped text or two-dimensional scrolling | ⏳ | ⏳ |
+| T-26 | Font loading CLS | Reload locally with throttled network and inspect layout | Fonts use swap/fallback metrics; no substantial layout shift | ⏳ | ⏳ |
 
 Automated checks: T-03 (script), T-06 (link checker), T-09 and T-16 (Lighthouse, axe). Manual checks: the rest.
 

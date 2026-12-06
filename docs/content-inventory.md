@@ -40,3 +40,12 @@ Project names, game and anime titles may be mentioned as text, with no logos or 
 | Grades, GPA, transcripts, certificates as documents | Omitted | Never published |
 | Photos or names of other people | Omitted | Only with written permission |
 | Private photos | Private | Not published (no authenticated area in this project) |
+
+### Fonts
+
+| Family | Role | Version | Source URL | License | Shipped files |
+|---|---|---|---|---|---|
+| Onest | Display/headings/brand/nav/buttons | 2.001 (variable) | https://github.com/google/fonts/tree/main/ofl/onest | SIL Open Font License 1.1 | htdocs/fonts/Onest-Variable.woff2, htdocs/fonts/Onest-OFL.txt |
+| Golos Text | Body text and paragraphs | 2.005 (variable) | https://github.com/google/fonts/tree/main/ofl/golostext | SIL Open Font License 1.1 | htdocs/fonts/GolosText-Variable.woff2, htdocs/fonts/GolosText-OFL.txt |
+
+Both families cover Latin and Cyrillic; verification included the Kazakh letters `Ә ә Ғ ғ Қ қ Ң ң Ө ө Ұ ұ Ү ү Һ һ І і`.
