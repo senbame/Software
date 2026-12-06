@@ -1,0 +1,23 @@
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser page
+  participant I as i18n.js
+  participant LS as localStorage
+  participant J as JSON file
+  V->>B: Opens projects.html
+  B->>I: init()
+  I->>LS: read saved language
+  LS-->>I: saved value or nothing
+  I->>J: fetch language file
+  alt file loaded
+    J-->>I: translations
+    I->>B: fill data-i18n texts, title, meta, html lang
+  else file failed
+    I->>B: show readable fallback message
+  end
+  V->>B: Clicks RU button
+  B->>I: setLanguage ru
+  I->>LS: save ru
+  I->>J: fetch ru file
+  J-->>I: translations
+  I->>B: update texts, html lang, aria-current

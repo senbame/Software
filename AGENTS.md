@@ -1,43 +1,29 @@
 # AGENTS.md
 
-## Project Scope
+## Project
+Multilingual (kk, ru, en) static personal website of a KBTU Information Systems student. Hosted on InfinityFree. Course: Software Engineering, TSIS #01.
 
-Build and maintain a static, accessible personal portfolio for a KBTU student. This repository contains no personal data by default; replace placeholders only after facts are supplied and reviewed.
+## Scope
+Pages: index, education, subjects, activities, projects, plans, contact, 404. No backend, no login, no analytics, no forms that send data.
 
 ## Commands
+- Run locally: cd htdocs && python -m http.server 8000, then open http://localhost:8000
+- Check translation keys: run the key comparison script (docs or tools folder)
+- Deploy: upload the contents of htdocs to InfinityFree htdocs via File Manager or FTP
 
-- Run locally: `python -m http.server 8000 --directory htdocs`
-- Deploy: upload the contents of `htdocs/` to the InfinityFree `htdocs/` directory.
-- Validate JSON: `python -m json.tool htdocs/i18n/kk.json`
-
-Repeat JSON validation for `ru.json` and `en.json`.
-
-## Code Conventions
-
-- Plain HTML5, CSS, and vanilla JavaScript only.
-- No build step, framework, npm dependency, CDN, tracking script, secret, or backend.
-- Keep visible text in `htdocs/i18n/*.json` and apply it through `data-i18n*` attributes.
-- Keep shared layout behavior in `js/layout.js` and translation behavior in `js/i18n.js`.
-- Use semantic HTML, one h1 per page, skip links, visible focus styles, alt text, and sufficient contrast.
-- Use system fonts or locally stored assets only.
+## Conventions
+- Plain HTML5, CSS and vanilla JavaScript. No new dependencies or external CDNs without approval.
+- All user-facing text lives in i18n/kk.json, ru.json and en.json with identical keys; HTML uses data-i18n attributes.
+- Insert translations with textContent, never innerHTML.
+- Semantic HTML, one h1 per page, alt text for images, visible focus, WCAG 2.2 AA contrast.
+- Respect prefers-reduced-motion. Mobile-first layout from 360 px.
+- Small commits with meaningful messages.
 
 ## Rules
+- Never invent facts about the owner; use placeholders and ask.
+- Never add phone, address, student ID, grades, documents or secrets.
+- Every image, icon and font needs a recorded source and license in docs/content-inventory.md.
+- No official Valorant or anime artwork.
 
-- Never fabricate personal facts, grades, IDs, addresses, phone numbers, or achievements.
-- Mark unknown content with concise `[TODO: ...]` placeholders.
-- Do not add dependencies without explicit approval.
-- Preserve Kazakh, Russian, and English JSON key parity.
-- Preserve language choice across pages through query parameters and `localStorage`.
-- Preserve graceful JSON-load fallback behavior.
-
-## Acceptance Criteria Checklist
-
-- [ ] All pages use semantic HTML and have one h1.
-- [ ] Every image has meaningful alt text.
-- [ ] Skip link and keyboard focus are usable.
-- [ ] Navigation works at 360px and desktop widths.
-- [ ] KZ/RU/EN switching updates title, description, HTML language, and content.
-- [ ] Language preference and `?lang=` behavior are verified.
-- [ ] JSON-load failure shows a readable fallback.
-- [ ] No personal facts or third-party components are fabricated or added.
-- [ ] InfinityFree upload contains only deployable `htdocs/` content.
+## Acceptance criteria
+See docs/requirements.md: FR-01 to FR-12, NFR-01 to NFR-10, AC-01 to AC-15. A change is done only when its linked tests in docs/test-plan.md pass.

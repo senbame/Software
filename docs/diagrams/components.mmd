@@ -1,8 +1,12 @@
 flowchart LR
-  HTML[HTML Pages] --> I18N[i18n.js]
-  I18N --> JSON[kk.json / ru.json / en.json]
-  HTML --> Layout[layout.js]
-  Layout --> Header[Shared Header + Navigation]
-  Layout --> Footer[Shared Footer]
-  HTML --> Main[main.js]
-  HTML --> CSS[style.css]
+  subgraph BR["Browser"]
+    P["HTML pages"] --> LY["layout.js: header, nav, footer"]
+    P --> I18["i18n.js: loader and switcher"]
+    P --> M["main.js: menu and animations"]
+    LY --> I18
+    I18 --> LS[("localStorage: language")]
+  end
+  subgraph SRV["InfinityFree htdocs over HTTPS"]
+    I18 -->|fetch| J["kk.json, ru.json, en.json"]
+    P --> CSS["style.css"]
+  end

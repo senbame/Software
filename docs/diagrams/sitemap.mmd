@@ -1,8 +1,12 @@
 flowchart TD
-  Home[Home] --> Education[Education]
-  Home --> Subjects[Completed Subjects]
-  Home --> Activities[Activities]
-  Home --> Projects[Projects]
-  Home --> Plans[Future Plans]
-  Home --> Contact[Contact]
-  Contact --> Privacy[Privacy Statement]
+  H["index.html: Home and language selector"]
+  H --> E["education.html"]
+  H --> S["subjects.html"]
+  H --> A["activities.html: gaming, anime, achievements"]
+  H --> P["projects.html"]
+  H --> L["plans.html"]
+  H --> C["contact.html: contact and privacy"]
+  H -.-> N["404.html"]
+  P --> G1("GitHub: Machine-Learning")
+  P --> G2("GitHub: smart-speaker")
+  C --> T("Telegram profile")
