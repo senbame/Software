@@ -2,7 +2,7 @@
 
 > Legend: ✅ ready; ✏️ owner must verify or fill in; ⏳ fill in only after the work is really done. Do not record results that were not obtained.
 
-## Test plan (26 tests; at least 12 are required)
+## Test plan (32 tests; at least 12 are required)
 
 | ID | Covers | Steps | Expected | Actual | Result |
 |---|---|---|---|---|---|
@@ -32,18 +32,23 @@
 | T-24 | prefers-contrast/forced-colors | Enable more contrast and forced-colors modes | Borders/text strengthen and essential controls remain usable | ⏳ | ⏳ |
 | T-25 | 200% zoom/400% reflow | Zoom browser to 200% and 400% reflow | Content remains reachable with no clipped text or two-dimensional scrolling | ⏳ | ⏳ |
 | T-26 | Font loading CLS | Reload locally with throttled network and inspect layout | Fonts use swap/fallback metrics; no substantial layout shift | ⏳ | ⏳ |
-
-Automated checks: T-03 (script), T-06 (link checker), T-09 and T-16 (Lighthouse, axe). Manual checks: the rest.
-
-### Radiant burst visual checks
-
-| ID | Covers | Steps | Expected | Actual | Result |
-|---|---|---|---|---|---|
 | T-27 | Reduced motion | Enable prefers-reduced-motion and open Home | Rays and central glow are static; no ray/cube rotation or pulse | ⏳ | ⏳ |
 | T-28 | Light/dark player-card contrast | Toggle OS theme and inspect Player profile/eyebrow and cube faces | Text stays readable against the brightest ray area and semitransparent chip | ⏳ | ⏳ |
 | T-29 | 360 px overflow | Open Home at 360 px and rotate/resize to 768 px and 1280 px | Rays fill card, no horizontal page scroll or clipped cube shadow | ⏳ | ⏳ |
 | T-30 | Keyboard focus | Tab to Home card/buttons and enable visible focus | Card and controls keep visible WCAG focus without ray/pseudo-element focus | ⏳ | ⏳ |
 | T-31 | Language layout | Switch kk/ru/en on Home | Eyebrow and hero remain within card at 360 px and larger widths | ⏳ | ⏳ |
+
+### Layout and overflow checks
+
+| ID | Covers | Steps | Expected | Actual | Result |
+|---|---|---|---|---|---|
+| T-32 | Header/footer layout | Open all pages at 360, 768, 1024 and 1280 px | Brand has left padding, footer links are separated by gaps and all taps are at least 44 px | ⏳ | ⏳ |
+| T-33 | Long-language reflow | Open every page in kk, ru and en at 360 px | No horizontal overflow; long headings and HUD labels wrap at words; document widths match | ⏳ | ⏳ |
+| T-34 | Card text containment | Inspect all cards, panels, status chips and manga panels | Text is padded inside borders and no words or links touch/exit edges | ⏳ | ⏳ |
+| T-35 | Flip cards | Open Projects in all languages and at 360 px | Both faces fit the card; button stays in normal flow; back face is inert/hidden when not flipped | ⏳ | ⏳ |
+| T-36 | 200% zoom/reduced motion | Enable browser zoom 200% and prefers-reduced-motion | No two-dimensional scroll; flip fallbacks show content; animation is disabled | ⏳ | ⏳ |
+
+Automated checks: T-03 (script), T-06 (link checker), T-09 and T-16 (Lighthouse, axe). Manual checks: the rest.
 
 ## Requirements traceability matrix
 

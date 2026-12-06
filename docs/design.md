@@ -171,3 +171,7 @@ README.md, AGENTS.md, LICENSE, .gitignore
 
 - **Player card — Radiant burst:** own pure-CSS rotating conic rays with a masked falloff, soft central coral glow and bottom panel fade. Tunable tokens: `--rays-color`, `--rays-opacity`, `--rays-width`, `--rays-gap`, `--rays-duration` and `--rays-glow-opacity`. Rays are contained by a dedicated wrapper, remain behind the player content/cube, and pause off-screen or when the page is hidden.
 - Reduced motion keeps a static ray frame. The light theme lowers ray/glow opacity; `prefers-contrast: more` reduces it further, and forced colors hide the decorative layer.
+
+### Layout base
+
+The shared `Layout base` section in `htdocs/css/style.css` owns header/footer spacing, grids, cards, buttons, heading wrapping, timeline inset and mobile reflow. Text uses `break-word` plus `hyphens: auto`; arbitrary character splitting is reserved for URLs. Flip faces share one grid cell and card height adapts to the taller face.
