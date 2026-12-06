@@ -104,5 +104,16 @@
   "meta.404": "Сұралған бет табылмады.",
   "404.heading": "Бет табылмады",
   "404.text": "Сұралған бет табылмады.",
-  "404.home": "Басты бетке оралу"
+  "404.home": "Басты бетке оралу",
+  "hud.year.value": "3 курс",
+  "hud.year.label": "Оқу жылы",
+  "hud.major.value": "Ақпараттық жүйелер",
+  "hud.major.label": "KBTU",
+  "hud.rank.value": "Ascendant 1",
+  "hud.rank.label": "Valorant рангі",
+  "hud.languages.value": "3",
+  "hud.languages.label": "Тіл",
+  "plans.status.studying": "Оқып жатырмын",
+  "plans.status.practicing": "Практикалап жатырмын",
+  "plans.status.next": "Келесі"
 }

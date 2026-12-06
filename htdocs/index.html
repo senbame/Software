@@ -17,16 +17,20 @@
   </noscript>
   <main id="main-content">
     <p class="i18n-fallback" data-i18n-fallback hidden></p>
-    <section class="hero" aria-labelledby="home-title">
+    <section class="hero game-hero" aria-labelledby="home-title">
       <article class="player-card" data-reveal>
-        <div>
-          <div class="player-avatar" data-i18n="home.initials">DN</div>
+        <div class="player-card-inner">
+          <svg class="player-avatar" viewBox="0 0 112 112" role="img" aria-label="DN monogram">
+            <title>DN monogram</title>
+            <path d="M56 2 92 14 110 50 98 90 62 110 22 98 2 62 14 22Z" fill="none" stroke="currentColor" stroke-width="2"/>
+            <text x="56" y="67" text-anchor="middle" font-size="38" font-weight="900" fill="currentColor">DN</text>
+          </svg>
           <p class="eyebrow" data-i18n="home.eyebrow">Player profile</p>
         </div>
       </article>
       <div class="hero-copy" data-reveal>
         <p class="eyebrow">Dastan Nursultan</p>
-        <h1 id="home-title"><span data-i18n="home.name">Dastan Nursultan</span></h1>
+        <h1 id="home-title" data-i18n="home.name">Dastan Nursultan</h1>
         <p data-i18n="home.role">Information Systems student · KBTU</p>
         <p data-i18n="home.goal">Aspiring Data Science professional</p>
         <div class="hero-actions">
@@ -35,8 +39,20 @@
         </div>
       </div>
     </section>
+    <section class="hud" aria-label="Profile statistics">
+      <article class="hud-tile" data-reveal><strong data-i18n="hud.year.value">Year 3</strong><span data-i18n="hud.year.label">Study year</span></article>
+      <article class="hud-tile" data-reveal><strong data-i18n="hud.major.value">Information Systems</strong><span data-i18n="hud.major.label">KBTU</span></article>
+      <article class="hud-tile" data-reveal><strong data-i18n="hud.rank.value">Ascendant 1</strong><span data-i18n="hud.rank.label">Valorant rank</span></article>
+      <article class="hud-tile" data-reveal><strong data-i18n="hud.languages.value">3</strong><span data-i18n="hud.languages.label">Languages</span></article>
+    </section>
+    <div class="marquee" aria-label="Python SQL Machine Learning Django Angular">
+      <div class="marquee-track">
+        <span>Python</span><span>SQL</span><span>Machine Learning</span><span>Django</span><span>Angular</span>
+        <span aria-hidden="true">Python</span><span aria-hidden="true">SQL</span><span aria-hidden="true">Machine Learning</span><span aria-hidden="true">Django</span><span aria-hidden="true">Angular</span>
+      </div>
+    </div>
     <section class="section" aria-labelledby="loadout-title">
-      <h2 class="section-title" id="loadout-title" data-i18n="home.loadout">Loadout</h2>
+      <h2 class="section-title" id="loadout-title"><span class="menu-index" aria-hidden="true">01 // </span><span data-i18n="home.loadout">Loadout</span></h2>
       <div class="grid three">
         <article class="card loadout-card" data-reveal><h3 data-i18n="home.skill1">Python</h3></article>
         <article class="card loadout-card" data-reveal><h3 data-i18n="home.skill2">SQL</h3></article>
