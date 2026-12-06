@@ -288,6 +288,31 @@ main { width: min(1180px, calc(100% - 2rem)); margin-inline: auto; }
 @keyframes hud-grid { to { background-position: 0 34px, 34px 34px, 34px 34px; } }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
+/* Quest line and manga panels */
+.timeline { position: relative; }
+.timeline-item {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 0;
+  padding: 1.1rem 1.1rem 1.1rem 1.4rem;
+  background: var(--panel);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+}
+.timeline-item h2 { margin: 0 0 .35rem; color: var(--accent); }
+.status-chip { display: inline-block; margin-bottom: .7rem; border: 1px solid var(--line); padding: .22rem .55rem; color: var(--text); text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; font-weight: 900; }
+.status-chip.studying { border-color: #54a7ff; }
+.status-chip.practicing { border-color: #f3b95f; }
+.status-chip.next { border-color: var(--accent); }
+.agent-card dl { margin: 0; display: grid; gap: .55rem; }
+.agent-card dl div { display: grid; grid-template-columns: 72px 1fr; border-bottom: 1px solid var(--line); padding-bottom: .45rem; }
+.agent-card dt { color: var(--muted); text-transform: uppercase; font-size: .72rem; letter-spacing: .08em; }
+.agent-card dd { margin: 0; font-weight: 900; }
+.anime-panels { display: grid; gap: .75rem; }
+.manga-panel { position: relative; padding: 1rem; border: 4px solid var(--text); background: var(--bg); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); }
+.manga-panel h3 { margin: 0 0 .5rem; }
+.manga-panel.black-clover { border-right-color: #57a6ff; }
+.manga-panel.vinland-saga { border-right-color: #e8a14a; }
+.manga-panel.gurren-lagann { border-right-color: var(--accent); }
 @media (min-width: 720px) {
   .header-inner { grid-template-columns: auto 1fr auto; }
   .menu-button { display: none; }
@@ -312,6 +337,10 @@ main { width: min(1180px, calc(100% - 2rem)); margin-inline: auto; }
   .game-hero .player-card { order: 1; }
   .hero-copy { order: 2; }
   .hud { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .timeline { grid-template-columns: 1fr; margin-left: 1.25rem; }
+  .timeline::before { content: ''; position: absolute; left: -1.25rem; top: 1rem; bottom: 1rem; width: 2px; background: var(--line); }
+  .timeline-item { margin-left: 1.25rem; }
+  .timeline-item::before { content: ''; position: absolute; left: -1.55rem; top: 1.35rem; width: 10px; height: 10px; background: var(--accent); transform: rotate(45deg); box-shadow: 0 0 14px rgba(255,70,85,.5); }
 }
 @media (max-width: 719px) {
   .game-hero { min-height: 0; }
@@ -323,3 +352,7 @@ main { width: min(1180px, calc(100% - 2rem)); margin-inline: auto; }
   .marquee-track { animation: none; }
   html.js [data-reveal] { opacity: 1; transform: none; }
 }
+
+.site-footer { margin-top: 1rem; }
+.footer-inner { min-height: 72px; }
+.footer-links a { text-decoration-thickness: 1px; text-underline-offset: .25rem; }
