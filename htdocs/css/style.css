@@ -270,6 +270,9 @@ main {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  display: grid;
+  place-items: center;
+  text-align: center;
 }
 .player-card-radiant {
   position: absolute;
@@ -314,6 +317,13 @@ main {
 .player-card-inner {
   position: relative;
   z-index: 3;
+  width: 100%;
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  justify-content: center;
+  justify-items: center;
 }
 .player-card-inner > .eyebrow {
   color: var(--text-strong);
@@ -936,4 +946,25 @@ html.js [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
 .hero-actions,
 .project-link {
   gap: max(var(--space-2), .5rem);
+}
+
+/* Cube card centering */
+.player-card {
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.player-card-inner {
+  width: 100%;
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  justify-content: center;
+  justify-items: center;
+}
+.cube-wrap {
+  margin: 0 auto;
+  justify-self: center;
+  align-self: center;
 }
