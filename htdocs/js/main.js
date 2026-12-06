@@ -86,60 +86,6 @@ document.documentElement.classList.add('js');
     document.querySelectorAll('[data-counter]').forEach(tile => counterObserver.observe(tile));
   }
 
-  let typewriterTimer = 0;
-  let typewriterRun = 0;
-  let typewriterCycle = 0;
-  let typewriterValues = [];
-
-  const startTypewriter = dictionary => {
-    window.clearTimeout(typewriterTimer);
-    const role = document.getElementById('role-typewriter');
-    if (!role) return;
-
-    typewriterValues = [dictionary['home.role']].filter(Boolean);
-    typewriterRun = 0;
-    typewriterCycle = 0;
-
-    if (reduceMotion || typewriterValues.length < 2) {
-      role.textContent = typewriterValues[0] || role.textContent;
-      return;
-    }
-
-    const cycle = () => {
-      const text = typewriterValues[typewriterCycle % typewriterValues.length];
-      const characters = Array.from(text);
-      role.textContent = '';
-      typewriterRun = 0;
-
-      const type = () => {
-        if (typewriterRun < characters.length) {
-          role.textContent += characters[typewriterRun];
-          typewriterRun += 1;
-          typewriterTimer = window.setTimeout(type, 55);
-        } else {
-          typewriterTimer = window.setTimeout(() => {
-            role.textContent = '';
-            typewriterCycle += 1;
-            typewriterTimer = window.setTimeout(cycle, 180);
-          }, 2200);
-        }
-      };
-      type();
-    };
-    cycle();
-  };
-
-  document.addEventListener('i18n:loaded', event => {
-    document.querySelectorAll('.flip-card-toggle').forEach(setFlipText);
-    startTypewriter(event.detail.dictionary);
-  });
-
-  document.querySelectorAll('[data-glitch]').forEach(element => {
-    element.dataset.text = element.textContent.trim();
-  });
-  const brand = document.querySelector('.brand');
-  if (brand) brand.dataset.text = brand.textContent.trim();
-
   const setFlipText = button => {
     const card = button.closest('.flip-card');
     const flipped = card ? card.classList.contains('is-flipped') : button.getAttribute('aria-pressed') === 'true';
@@ -174,6 +120,10 @@ document.documentElement.classList.add('js');
         setCardFlipped(card, !card.classList.contains('is-flipped'));
       });
     }
+  });
+
+  document.addEventListener('i18n:loaded', () => {
+    document.querySelectorAll('.flip-card-toggle').forEach(setFlipText);
   });
 
   if ('IntersectionObserver' in window) {
