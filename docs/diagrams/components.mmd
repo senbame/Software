@@ -1,0 +1,8 @@
+flowchart LR
+  HTML[HTML Pages] --> I18N[i18n.js]
+  I18N --> JSON[kk.json / ru.json / en.json]
+  HTML --> Layout[layout.js]
+  Layout --> Header[Shared Header + Navigation]
+  Layout --> Footer[Shared Footer]
+  HTML --> Main[main.js]
+  HTML --> CSS[style.css]
