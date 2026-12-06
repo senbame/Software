@@ -1,0 +1,135 @@
+﻿PASS  [T-03]  Identical key sets in kk, ru, en (120 keys)
+FAIL  [T-05]  kk: empty values: education.todo, activities.anime.todo, activities.extra.todo
+PASS  [T-05]  kk: no visible TODO placeholders
+FAIL  [T-05]  ru: empty values: education.todo, activities.anime.todo, activities.extra.todo
+PASS  [T-05]  ru: no visible TODO placeholders
+FAIL  [T-05]  en: empty values: education.todo, activities.anime.todo, activities.extra.todo
+PASS  [T-05]  en: no visible TODO placeholders
+PASS  [T-15]  kk.json contains Kazakh-specific letters (╙Ö╥ô╥¢╥ú╙⌐╥▒╥»╥╗╤û)
+FAIL  [T-01]  kk strings identical to English (possibly untranslated): home.skill5, projects.team.title
+FAIL  [T-01]  ru strings identical to English (possibly untranslated): home.skill5, projects.team.title
+PASS  [T-09]  404.html: html has lang attribute
+PASS  [T-15]  404.html: UTF-8 charset declared
+FAIL  [T-09]  404.html: has a non-empty <title>
+PASS  [T-09]  404.html: has meta description
+PASS  [T-09]  404.html: has viewport meta
+PASS  [T-09]  404.html: exactly one h1 (found 1)
+PASS  [T-09]  404.html: all 0 images have alt
+PASS  [T-15]  404.html: no external scripts, styles, images, frames
+PASS  [T-06]  404.html: 0 target=_blank links all have rel="noopener noreferrer"
+PASS  [T-06]  404.html: local links exist
+PASS  [T-05]  404.html: no [TODO] text in HTML markup
+PASS  [T-15]  404.html: no inline event handlers
+PASS  [T-09]  activities.html: html has lang attribute
+PASS  [T-15]  activities.html: UTF-8 charset declared
+FAIL  [T-09]  activities.html: has a non-empty <title>
+PASS  [T-09]  activities.html: has meta description
+PASS  [T-09]  activities.html: has viewport meta
+PASS  [T-09]  activities.html: exactly one h1 (found 1)
+PASS  [T-09]  activities.html: all 0 images have alt
+PASS  [T-15]  activities.html: no external scripts, styles, images, frames
+PASS  [T-06]  activities.html: 0 target=_blank links all have rel="noopener noreferrer"
+PASS  [T-06]  activities.html: local links exist
+PASS  [T-05]  activities.html: no [TODO] text in HTML markup
+PASS  [T-15]  activities.html: no inline event handlers
+PASS  [T-09]  contact.html: html has lang attribute
+PASS  [T-15]  contact.html: UTF-8 charset declared
+FAIL  [T-09]  contact.html: has a non-empty <title>
+PASS  [T-09]  contact.html: has meta description
+PASS  [T-09]  contact.html: has viewport meta
+PASS  [T-09]  contact.html: exactly one h1 (found 1)
+PASS  [T-09]  contact.html: all 0 images have alt
+PASS  [T-15]  contact.html: no external scripts, styles, images, frames
+PASS  [T-06]  contact.html: 2 target=_blank links all have rel="noopener noreferrer"
+PASS  [T-06]  contact.html: local links exist
+PASS  [T-05]  contact.html: no [TODO] text in HTML markup
+PASS  [T-15]  contact.html: no inline event handlers
+PASS  [T-09]  education.html: html has lang attribute
+PASS  [T-15]  education.html: UTF-8 charset declared
+FAIL  [T-09]  education.html: has a non-empty <title>
+PASS  [T-09]  education.html: has meta description
+PASS  [T-09]  education.html: has viewport meta
+PASS  [T-09]  education.html: exactly one h1 (found 1)
+PASS  [T-09]  education.html: all 0 images have alt
+PASS  [T-15]  education.html: no external scripts, styles, images, frames
+PASS  [T-06]  education.html: 0 target=_blank links all have rel="noopener noreferrer"
+PASS  [T-06]  education.html: local links exist
+PASS  [T-05]  education.html: no [TODO] text in HTML markup
+PASS  [T-15]  education.html: no inline event handlers
+PASS  [T-09]  index.html: html has lang attribute
+PASS  [T-15]  index.html: UTF-8 charset declared
+FAIL  [T-09]  index.html: has a non-empty <title>
+PASS  [T-09]  index.html: has meta description
+PASS  [T-09]  index.html: has viewport meta
+PASS  [T-09]  index.html: exactly one h1 (found 1)
+PASS  [T-09]  index.html: all 0 images have alt
+PASS  [T-15]  index.html: no external scripts, styles, images, frames
+PASS  [T-06]  index.html: 0 target=_blank links all have rel="noopener noreferrer"
+PASS  [T-06]  index.html: local links exist
+PASS  [T-05]  index.html: no [TODO] text in HTML markup
+PASS  [T-15]  index.html: no inline event handlers
+PASS  [T-09]  plans.html: html has lang attribute
+PASS  [T-15]  plans.html: UTF-8 charset declared
+FAIL  [T-09]  plans.html: has a non-empty <title>
+PASS  [T-09]  plans.html: has meta description
+PASS  [T-09]  plans.html: has viewport meta
+PASS  [T-09]  plans.html: exactly one h1 (found 1)
+PASS  [T-09]  plans.html: all 0 images have alt
+PASS  [T-15]  plans.html: no external scripts, styles, images, frames
+PASS  [T-06]  plans.html: 0 target=_blank links all have rel="noopener noreferrer"
+PASS  [T-06]  plans.html: local links exist
+PASS  [T-05]  plans.html: no [TODO] text in HTML markup
+PASS  [T-15]  plans.html: no inline event handlers
+PASS  [T-09]  projects.html: html has lang attribute
+PASS  [T-15]  projects.html: UTF-8 charset declared
+FAIL  [T-09]  projects.html: has a non-empty <title>
+PASS  [T-09]  projects.html: has meta description
+PASS  [T-09]  projects.html: has viewport meta
+PASS  [T-09]  projects.html: exactly one h1 (found 1)
+PASS  [T-09]  projects.html: all 0 images have alt
+PASS  [T-15]  projects.html: no external scripts, styles, images, frames
+PASS  [T-06]  projects.html: 2 target=_blank links all have rel="noopener noreferrer"
+PASS  [T-06]  projects.html: local links exist
+PASS  [T-05]  projects.html: no [TODO] text in HTML markup
+PASS  [T-15]  projects.html: no inline event handlers
+PASS  [T-09]  subjects.html: html has lang attribute
+PASS  [T-15]  subjects.html: UTF-8 charset declared
+FAIL  [T-09]  subjects.html: has a non-empty <title>
+PASS  [T-09]  subjects.html: has meta description
+PASS  [T-09]  subjects.html: has viewport meta
+PASS  [T-09]  subjects.html: exactly one h1 (found 1)
+PASS  [T-09]  subjects.html: all 0 images have alt
+PASS  [T-15]  subjects.html: no external scripts, styles, images, frames
+PASS  [T-06]  subjects.html: 0 target=_blank links all have rel="noopener noreferrer"
+PASS  [T-06]  subjects.html: local links exist
+PASS  [T-05]  subjects.html: no [TODO] text in HTML markup
+PASS  [T-15]  subjects.html: no inline event handlers
+PASS  [T-15]  js/background.js: no innerHTML assignments (use textContent)
+PASS  [T-15]  js/background.js: no eval or new Function
+PASS  [T-15]  js/background.js: no unexpected external URLs
+PASS  [T-15]  js/i18n.js: no innerHTML assignments (use textContent)
+PASS  [T-15]  js/i18n.js: no eval or new Function
+PASS  [T-15]  js/i18n.js: no unexpected external URLs
+PASS  [T-15]  js/layout.js: no innerHTML assignments (use textContent)
+PASS  [T-15]  js/layout.js: no eval or new Function
+PASS  [T-15]  js/layout.js: no unexpected external URLs
+PASS  [T-15]  js/main.js: no innerHTML assignments (use textContent)
+PASS  [T-15]  js/main.js: no eval or new Function
+PASS  [T-15]  js/main.js: no unexpected external URLs
+PASS  [T-14]  no phone number found
+PASS  [T-14]  no email address found
+PASS  [T-14]  no student ID like 8 digits found
+PASS  [T-14]  no GPA/grade words found
+PASS  [T-04]  htdocs/index.html exists
+PASS  [T-04]  htdocs/education.html exists
+PASS  [T-04]  htdocs/subjects.html exists
+PASS  [T-04]  htdocs/activities.html exists
+PASS  [T-04]  htdocs/projects.html exists
+PASS  [T-04]  htdocs/plans.html exists
+PASS  [T-04]  htdocs/contact.html exists
+PASS  [T-04]  htdocs/404.html exists
+PASS  [T-04]  htdocs/.htaccess exists
+PASS  [T-04]  htdocs/robots.txt exists
+
+119 passed, 13 failed (132 checks)
+Note: pages whose h1 or navigation is injected by JavaScript may need a manual look.

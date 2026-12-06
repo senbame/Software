@@ -1,6 +1,8 @@
 (() => {
   const currentFile = window.location.pathname.split('/').pop() || 'index.html';
-  const selectedLanguage = new URLSearchParams(window.location.search).get('lang') || localStorage.getItem('language') || 'en';
+  const selectedLanguage = new URLSearchParams(window.location.search).get('lang') || (() => {
+    try { return localStorage.getItem('language'); } catch (_) { return null; }
+  })() || 'en';
   const language = ['kk', 'ru', 'en'].includes(selectedLanguage) ? selectedLanguage : 'en';
   const pages = [
     ['index.html', 'nav.home'],
@@ -71,15 +73,24 @@
 
     const primaryNavigation = document.querySelector('.primary-navigation');
     if (menuButton && primaryNavigation) {
-      const closeMenu = () => {
-        menuButton.setAttribute('aria-expanded', 'false');
-        primaryNavigation.classList.remove('is-open');
+      const setMenuOpen = isOpen => {
+        menuButton.setAttribute('aria-expanded', String(isOpen));
+        primaryNavigation.classList.toggle('is-open', isOpen);
       };
 
-      menuButton.addEventListener('click', () => {
+      const closeMenu = () => setMenuOpen(false);
+
+      menuButton.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
         const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
-        menuButton.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
-        primaryNavigation.classList.toggle('is-open', !isOpen);
+        setMenuOpen(!isOpen);
+      });
+
+      document.addEventListener('click', event => {
+        if (!header.contains(event.target) && menuButton.getAttribute('aria-expanded') === 'true') {
+          closeMenu();
+        }
       });
 
       document.addEventListener('keydown', event => {
@@ -91,6 +102,10 @@
 
       primaryNavigation.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', closeMenu);
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.matchMedia('(min-width: 720px)').matches) closeMenu();
       });
     }
   }

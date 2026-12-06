@@ -1,0 +1,20 @@
+﻿Contrast audit
+Pair                               Ratio  Required  Result
+dark text-strong/surface-0          17.74       4.5  PASS
+dark text/surface-0                 14.53       4.5  PASS
+dark muted/surface-0                 9.29       4.5  PASS
+dark muted/surface-1                 7.94       4.5  PASS
+dark accent-text/surface-0           8.98       4.5  PASS
+dark on-accent/accent                5.29       4.5  PASS
+dark border/surface-0                4.05       3.0  PASS
+light text-strong/surface-0         14.77       4.5  PASS
+light text/surface-0                11.57       4.5  PASS
+light muted/surface-0                5.79       4.5  PASS
+light muted/surface-1                6.38       4.5  PASS
+light accent-text/surface-1          7.41       4.5  PASS
+light on-accent/accent               6.43       4.5  PASS
+light border/surface-0               3.33       3.0  PASS
+dark eyebrow-chip/text              14.17       4.5  PASS
+dark cube-face/text                 13.48       4.5  PASS
+light eyebrow-chip/text             14.94       4.5  PASS
+light cube-face/text                14.41       4.5  PASS
