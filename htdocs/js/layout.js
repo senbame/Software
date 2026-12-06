@@ -61,7 +61,7 @@
       button.type = 'button';
       button.className = 'language-button';
       button.dataset.language = code;
-      button.textContent = code.toUpperCase();
+      button.textContent = code === 'kk' ? 'KZ' : code.toUpperCase();
       button.setAttribute('aria-label', code === 'kk' ? 'KZ' : code.toUpperCase());
       if (code === language) button.setAttribute('aria-current', 'true');
       languageNav.appendChild(button);
